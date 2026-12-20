@@ -62,7 +62,7 @@
       <h2>How reliable is this?</h2>
       <p>The model got <strong>{{ metrics.correct }} of {{ metrics.test_size }} test cases right ({{ '%.1f%%'|format(100 * metrics.accuracy) }})</strong>.
         Always choosing {{ metrics.baseline_class|title }} scored {{ '%.1f%%'|format(100 * metrics.baseline_accuracy) }}.
-        The A–E labels come from the dataset’s race/ethnicity column. Exam scores cannot reliably identify a person’s race or ethnicity. Use this demo only for learning.</p>
+        The model missed every Group A and Group B case. The A–E labels come from the dataset’s race/ethnicity column. Exam scores cannot reliably identify a person’s race or ethnicity. Use this demo only for learning.</p>
     </section>
   </main>
 </body>
