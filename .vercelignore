@@ -1,0 +1,5 @@
+data/
+tests/
+.github/
+train.py
+requirements-train.txt

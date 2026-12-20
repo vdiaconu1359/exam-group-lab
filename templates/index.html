@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam group predictor | Exam Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/mark.svg">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/"><img src="/mark.svg" width="34" height="34" alt=""> Exam Lab</a>
+    <nav aria-label="Project">
+      <a href="https://www.kaggle.com/datasets/spscientist/students-performance-in-exams">Dataset ↗</a>
+      <a href="https://github.com/vdiaconu1359/exam-group-lab">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Exam group predictor</h1>
+        <p>Try three fictional exam scores to see how a model assigns probabilities to the dataset’s five anonymous groups.</p>
+      </div>
+      <img class="illustration" src="/exam.svg" alt="" width="206" height="142">
+    </section>
+    <div class="sheet">
+      <form method="post" action="/#result">
+        <h2>Exam scores</h2>
+        <p id="hint">Enter whole numbers from 0 to 100.</p>
+        {% for subject, value in values.items() %}
+        <label>
+          {{ subject|title }}
+          <span class="field">
+            <input type="number" inputmode="numeric" name="{{ subject }}" min="0" max="100" step="1" required
+                   value="{{ value }}" aria-describedby="hint" {% if subject in invalid %}aria-invalid="true"{% endif %}>
+            <span aria-hidden="true">/ 100</span>
+          </span>
+        </label>
+        {% endfor %}
+        <button type="submit">Predict group</button>
+      </form>
+      <section id="result" aria-label="Model output" tabindex="-1">
+        {% if invalid %}
+        <h2>Check your scores</h2>
+        <p role="alert">Enter a whole number from 0 to 100 for {{ invalid|join(', ') }}.</p>
+        {% else %}
+        <p>{{ 'Example prediction' if example else 'Predicted group' }} for {{ values.values()|join(' / ') }}</p>
+        <h2>{{ winner|title }}</h2>
+        <ul aria-label="Model probabilities">
+        {% for group, probability in distribution.items() %}
+          <li class="{{ 'winner' if group == winner }}">
+            <span>{{ group|title }}</span>
+            <span class="track"><span style="width: {{ 100 * probability }}%"></span></span>
+            <span>{{ '%.1f%%'|format(100 * probability) }}</span>
+          </li>
+        {% endfor %}
+        </ul>
+        {% endif %}
+      </section>
+    </div>
+    <section class="note">
+      <h2>How reliable is this?</h2>
+      <p>The model got <strong>{{ metrics.correct }} of {{ metrics.test_size }} test cases right ({{ '%.1f%%'|format(100 * metrics.accuracy) }})</strong>.
+        Always choosing {{ metrics.baseline_class|title }} scored {{ '%.1f%%'|format(100 * metrics.baseline_accuracy) }}.
+        The A–E labels come from the dataset’s race/ethnicity column. Exam scores cannot reliably identify a person’s race or ethnicity. Use this demo only for learning.</p>
+    </section>
+  </main>
+</body>
+</html>
